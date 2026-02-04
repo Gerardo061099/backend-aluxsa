@@ -1,0 +1,2 @@
+Este proyecto es un servidor de prueba para el envio de correos electronicos utilizando nodemailer, creado con Express JS utilizando librerias como nodemailer, cors, dotenv y utilizando la APi de Mailtrap. Al enviar un request con el metodo GET podemos obtener un mensaje del proyecto entrando a la ruta inicial que
+indica las instrucciones para enviar un correo usando el servidor que se encuentra alojado en render
