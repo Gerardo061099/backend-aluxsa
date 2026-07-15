@@ -1,0 +1,21 @@
+/* Ponemos un color de fondo y redondeamos las esquinas del thumb */
+.body::-webkit-scrollbar {
+    width: 10px;     /* Tamaño del scroll en vertical */
+    height: 8px;    /* Tamaño del scroll en horizontal */
+    /*display: block;  /* Ocultar scroll */
+}
+.body::-webkit-scrollbar-thumb {
+    background: #344955;
+    border-radius: 6px;
+}
+
+/* Cambiamos el fondo y agregamos una sombra cuando esté en hover */
+.body::-webkit-scrollbar-thumb:hover {
+    background: #b3b3b3;
+    box-shadow: 0 0 2px 1px rgba(0, 0, 0, 0.2);
+}
+
+/* Cambiamos el fondo cuando esté en active */
+.body::-webkit-scrollbar-thumb:active {
+    background-color: #999999;
+}

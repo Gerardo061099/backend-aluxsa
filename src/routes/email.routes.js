@@ -10,12 +10,6 @@ const router = Router();
 const storage = multer.memoryStorage();
 const upload = multer({ storage: storage });
 
-router.get("/", (req, res) => {
-  res.send(
-    "Bienvenido al servidor de envío de correos, si quieres enviar un correo envia tu archivo JSON a la ruta /send-email"
-  );
-});
-
 router.post("/send-email", upload.array("file"), sendEmail);
 
 export default router;

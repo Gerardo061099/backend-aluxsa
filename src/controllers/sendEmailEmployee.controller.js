@@ -11,11 +11,11 @@ export async function enviarEmail(to, fileB64, filename) {
     body: JSON.stringify({
       from: {
         email: process.env.MAIL,
-        name: "Gerardo Jimenez Castillo",
+        name: "ING. Gerardo Jimenez Castillo",
       },
       to: [{ email: to }],
-      subject: "Prueba",
-      text: "mensaje de prueba",
+      subject: "Recibo de nomina(Excedente)",
+      text: "Buena tarde, adjunto su recibo de excedente",
       attachments: [
         {
           content: fileB64,

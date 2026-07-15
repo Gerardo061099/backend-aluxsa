@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMAIL ALUXSA PLATAFORM| Empleados</title>
+    <link rel="icon" href="img/email-svgrepo-com.svg">
+    <!-- DataTables -->
+    <link
+        href="https://cdn.datatables.net/v/dt/jszip-3.10.1/dt-2.3.2/b-3.2.4/b-colvis-3.2.4/b-html5-3.2.4/b-print-3.2.4/datatables.min.css"
+        rel="stylesheet" integrity="sha384-4K2Fk/UEZKlkQaITiVeZkrlSE5sRqpXxKiHQbEDIwoofKkR1qYWFx6CLt2+CkmCk"
+        crossorigin="anonymous">
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/scrollbar.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body id="body" class="body">
+    <main>
+        <nav class="navbar navbar-expand-sm bg-dark sticky-top border-body" data-bs-theme="dark">
+            <div class="container">
+                <header class="">
+                    <img src="img/email-svgrepo-com.svg" style="width: 40px; height: auto;" alt="">
+                    <span class="navbar-brand ps-2 fs-5 " href="#"> Email-Technologys Aluxsa</span>
+                </header>
+                <div class="dropdown">
+                    <button class="btn btn-dark btn-sm " data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="text-white"><i class="bi bi-person-circle"></i>
+                            <%= user.nombre + ' ' + user.apellidos %>
+                        </span> <i class="bi bi-three-dots-vertical"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-person"></i> Perfil</a></li>
+                        <li><a class="dropdown-item" href="/gestion_archivos"><i class="bi bi-archive"></i>
+                                Administrar Archivos</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="/logout"><i class="bi bi-box-arrow-right"></i> Cerrar sesion</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <section class="container mt-3">
+            <article class="d-flex align-items-end">
+                <button class="btn btn-dark btn-sm mt-4" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling"><i
+                        class="bi bi-list"></i></button>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2">
+                        <li class="breadcrumb-item active text-white ps-5" aria-current="page"> Empleados</li>
+                    </ol>
+                </nav>
+            </article>
+            <div class="offcanvas offcanvas-start text-bg-dark " data-bs-scroll="true" data-bs-backdrop="false"
+                tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasScrollingLabel">Mail-Technologys ALUXSA</h5>
+                    <button type="button" class="btn-close btn-close-white " data-bs-dismiss="offcanvas"
+                        aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-inbox-fill"></i><a
+                                href="/gestion_archivos" class="ps-2 element-list text-white"> Gestion de
+                                archivos</a> </li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-people-fill"></i><a
+                                href="/gestion_usuarios" class="ps-2 element-list text-white"> Gestion de usuarios</a></li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-person-lines-fill"></i><a
+                                href="#" class="ps-2 element-list text-white"> Gestion de empleados</a></li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-diagram-3-fill"></i><a
+                                href="/admin_vacaciones" class="ps-2 element-list text-white"> Administrar Vacaciones</a> </li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-envelope-check-fill"></i><a href="/index"
+                                class="ps-2 element-list text-white">
+                                Envio de recibos</a> </li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-hdd-network-fill"></i><a href="#"
+                                class="ps-2 element-list text-white">
+                                Configuracion del servidor SMTP</a></li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-person"></i><a href="#"
+                                class="ps-2 element-list text-white"> Perfil</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <button class="btn btn-outline-success buttonAdd btn-sm me-md-2" type="button"><i
+                        class="bi bi-person-fill-add"></i></button>
+            </div>
+            <section class="">
+                <h3>Empleados en activo</h3>
+                <hr>
+                <table class="table table-dark display compact" id="tbEmpleados">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="fs-6">Id</th>
+                            <th scope="col" class="fs-6">Nombre</th>
+                            <th scope="col" class="fs-6">Apellidos</th>
+                            <th scope="col" class="fs-6">N°</th>
+                            <th scope="col" class="fs-6">Tipo</th>
+                            <th scope="col" class="fs-6">Area</th>
+                            <th scope="col" class="fs-6">Correo</th>
+                            <th scope="col" class="fs-6">Ingreso</th>
+                            <th scope="col" class="fs-6">Antiguedad</th>
+                            <th scope="col" class="fs-6">Vacaciones</th>
+                            <th scope="col" class="fs-6">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th scope="col" class="fs-6">Id</th>
+                            <th scope="col" class="fs-6">Apellidos</th>
+                            <th scope="col" class="fs-6">Nombre</th>
+                            <th scope="col" class="fs-6">N°</th>
+                            <th scope="col" class="fs-6">Tipo</th>
+                            <th scope="col" class="fs-6">Area</th>
+                            <th scope="col" class="fs-6">Correo</th>
+                            <th scope="col" class="fs-6">Ingreso</th>
+                            <th scope="col" class="fs-6">Antiguedad</th>
+                            <th scope="col" class="fs-6">Vacaciones</th>
+                            <th scope="col" class="fs-6">Acciones</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </section>
+            <!-- Modal -->
+            <div class="modal fade" id="modalEmpleado" tabindex="-1" aria-labelledby="exampleModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="title-modal-e"></h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="frm-Empleado">
+                                <div class="input-group input-group mb-3" hidden>
+                                    <span class="input-group-text">Id: </span>
+                                    <input type="text" class="form-control" id="idUsuario" disabled>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                                    <input type="text" aria-label="First name" class="form-control" id="nombre">
+                                    <input type="text" aria-label="Last name" class="form-control" id="apellidos">
+                                </div>
+                                <div class="input-group input-group mb-3">
+                                    <span class="input-group-text">N° Empleado: </span>
+                                    <input type="text" class="form-control" id="numero_empleado">
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="radioOptions" id="r1" value="1">
+                                    <label class="form-check-label" for="r1">
+                                        Trabajador
+                                    </label>
+                                </div>
+                                <div class="form-check form-check-inline mb-3">
+                                    <input class="form-check-input" type="radio" name="radioOptions" id="r2" value="2">
+                                    <label class="form-check-label" for="r2">
+                                        Empleado
+                                    </label>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text">Area: </span>
+                                    <select class="form-select" id="area">
+                                    </select>
+                                </div>
+                                <div class="input-group input-group mb-3">
+                                    <span class="input-group-text">Correo: </span>
+                                    <input type="correo" class="form-control" id="email">
+                                </div>
+                                <div class="input-group input-group mb-3">
+                                    <span class="input-group-text">Fecha de ingreso: </span>
+                                    <input type="date" class="form-control" id="fechaIngreso">
+                                </div>
+                                <div class="form-check form-switch mb-3" id="statusEmpleado">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="status" checked
+                                        disabled>
+                                    <label class="form-check-label" for="status">Status</label>
+                                </div>
+                                <div class="input-group input-group mb-3">
+                                    <span class="input-group-text">Antiguedad(años): </span>
+                                    <input type="number" class="form-control" id="antiguedad" min="0" max="35">
+                                </div>
+                                <div class="input-group input-group mb-3">
+                                    <span class="input-group-text">Dias vacacionales: </span>
+                                    <input type="number" class="form-control" id="diasVacacionales" min="0" max="32">
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-sm btn-danger" data-bs-dismiss="modal">Cerra</button>
+                            <button type="button" class="btn btn-sm btn-success btn-frm-E">Guardar cambios</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Modal Baja de usuario -->
+            <div class="modal fade" id="bajaEmpleado" tabindex="-1" aria-labelledby="exampleModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="title-modal-e">Baja de empleado</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="formBaja">
+                                <div class="input-group input-group mb-3">
+                                    <span class="input-group-text">Fecha de la baja: </span>
+                                    <input type="date" class="form-control" id="fechaBaja">
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-sm btn-outline-danger"
+                                data-bs-dismiss="modal">Cerra</button>
+                            <button type="button" class="btn btn-sm btn-outline-success btnRegistrarBaja">Registrar
+                                Baja</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Mensajes dinamicos de correos enviados con Toast Bootstrap -->
+            <div id="Toast-container" class="toast-container position-fixed top-0 end-0 p-3"></div>
+        </section>
+        <section class="container mt-5">
+            <header>
+                <h3>Empleados dados de baja</h3>
+            </header>
+            <hr>
+            <article>
+                <table class="table table-dark display compact" id="tbEmpleadosBaja">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="fs-6">Id</th>
+                            <th scope="col" class="fs-6">Nombre</th>
+                            <th scope="col" class="fs-6">Apellidos</th>
+                            <th scope="col" class="fs-6">N°</th>
+                            <th scope="col" class="fs-6">Área</th>
+                            <th scope="col" class="fs-6">Correo</th>
+                            <th scope="col" class="fs-6">Ingreso</th>
+                            <th scope="col" class="fs-6">Fecha baja</th>
+                            <th scope="col" class="fs-6">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </article>
+        </section>
+    </main>
+    <!-- Scripts SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <!-- DataTables -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"
+        integrity="sha384-VFQrHzqBh5qiJIU0uGU5CIW3+OWpdGGJM9LBnGbuIH2mkICcFZ7lPd/AAtI7SNf7"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"
+        integrity="sha384-/RlQG9uf0M2vcTw3CX7fbqgbj/h8wKxw7C3zu9/GxcBPRKOEcESxaxufwRXqzq6n"
+        crossorigin="anonymous"></script>
+    <script
+        src="https://cdn.datatables.net/v/dt/jszip-3.10.1/dt-2.3.2/b-3.2.4/b-colvis-3.2.4/b-html5-3.2.4/b-print-3.2.4/datatables.min.js"
+        integrity="sha384-e2HXjtesbTCD9LH9bnxC4NcJjuIneAAX+G6QoM3JSFGgCKeeDH8o6/V/RwJQDM7b"
+        crossorigin="anonymous"></script>
+
+    <!-- Scripts de la tabla de empleados -->
+    <script src="assets/tableEmpleados.js" type="module"></script>
+    <!-- <script src="assets/tooltipActive.js"></script> -->
+    <script type="module" src="assets/otrosEmpleados.js"></script>
+    <script type="module" src="js/showChecked.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #232526;
+    /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #414345, #232526);
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #414345, #232526);
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+}
+
+.body {
+    background-color: #393E46;
+}
+
+.cont-grid {
+    width: 35px;
+    height: 35px;
+}
+
+.cont-grid:hover {
+    background-color: aquamarine;
+    border: 2px solid #198754;
+    border-radius: 50%;
+}
+
+.container-img {
+    display: flex;
+    justify-content: center;
+}
+
+.user-img {
+    width: 80px;
+    height: 80px;
+}
+
+.elements {
+    list-style: none;
+    height: 45px;
+}
+
+.elements:hover {
+    background-color: #414345;
+}
+
+.element-list {
+    text-decoration: none;
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMAIL ALUXSA PLATAFORM| Gestion de Archivos</title>
+    <link rel="icon" href="img/email-svgrepo-com.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.datatables.net/v/dt/dt-2.1.6/b-3.1.2/r-3.0.3/sl-2.1.0/datatables.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/scrollbar.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body id="body" class="body">
+    <main>
+        <nav class="navbar navbar-expand-sm bg-dark sticky-top border-body" data-bs-theme="dark">
+            <div class="container">
+                <header class="">
+                    <img src="img/email-svgrepo-com.svg" style="width: 40px; height: auto;" alt="">
+                    <span class="navbar-brand ps-2 fs-5 " href="#"> Mail-Technologys ALUXSA</span>
+                </header>
+                <div class="dropdown">
+                    <button class="btn btn-dark btn-sm " data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="text-white"><i class="bi bi-person-circle"> </i><%= user.nombre + ' ' + user.apellidos %></span> <i class="bi bi-three-dots-vertical"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-person"></i> Perfil</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-archive"></i> Administrar Archivos</a>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="/logout"><i
+                                    class="bi bi-box-arrow-right"></i> Cerrar sesion</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <section class="container mt-3">
+            <article class="d-flex align-items-end">
+                <button class="btn btn-dark btn-sm mt-4" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling"><i
+                        class="bi bi-list"></i></button>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2">
+                        <li class="breadcrumb-item text-white ps-5" aria-current="page"><a
+                                href="/gestion_archivos">Gestion de archivos</a></li>
+                        <li class="breadcrumb-item active text-white" aria-current="page" id="carpetaMes"><%= carpeta %></li>
+                    </ol>
+                </nav>
+            </article>
+            <div class="offcanvas offcanvas-start text-bg-dark " data-bs-scroll="true" data-bs-backdrop="false"
+                tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasScrollingLabel">Mail-Technologys ALUXSA</h5>
+                    <button type="button" class="btn-close btn-close-white " data-bs-dismiss="offcanvas"
+                        aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-inbox-fill"></i><a
+                                href="/gestion_archivos" class="ps-2 element-list text-white"> Gestion de
+                                archivos</a> </li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-people-fill"></i><a
+                                href="/gestion_usuarios" class="ps-2 element-list text-white"> Gestion de usuarios</a></li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i
+                                class="bi bi-diagram-3-fill"></i><a href="/admin_vacaciones" class="ps-2 element-list text-white">
+                                Administrar Vacaciones</a> </li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i
+                                class="bi bi-envelope-check-fill"></i><a href="/index" class="ps-2 element-list text-white">
+                                Envio de recibos</a> </li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i
+                                class="bi bi-hdd-network-fill"></i><a href="#" class="ps-2 element-list text-white">
+                                Configuracion del servidor SMTP</a></li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-person"></i><a
+                                href="#" class="ps-2 element-list text-white"> Perfil</a></li>
+                    </ul>
+                </div>
+            </div>
+            <section class="">
+                <table class="table table-dark" id="dir-empleados">
+                    <thead>
+                        <tr>
+                            <th scope="col"></th>
+                            <th scope="col">Id</th>
+                            <th scope="col">Nombre de la carpeta</th>
+                            <th scope="col">Folder</th>
+                            <th scope="col">Fecha de registro</th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </section>
+            <!-- Modal -->
+            <div class="modal fade" id="modalCrud" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="title-modal"></h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form action="" method="" id="frm-folder-e">
+                                <div class="mb-3">
+                                    <label for="nameFolder" class="form-label">Nombre de la carpeta: </label>
+                                    <input type="text" class="form-control" id="nameFolderE">
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-sm btn-danger" data-bs-dismiss="modal">Cerra</button>
+                            <button type="button" class="btn btn-sm btn-success" id="save-date-btn">Guardar
+                                cambios</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Mensajes dinamicos de correos enviados con Toast Bootstrap -->
+            <div id="Toast-container" class="toast-container position-fixed top-0 end-0 p-3"></div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.datatables.net/v/dt/dt-2.1.6/b-3.1.2/r-3.0.3/sl-2.1.0/datatables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="assets/tablaDirEmpleados.js" type="module"></script>
+</body>
+
+</html>

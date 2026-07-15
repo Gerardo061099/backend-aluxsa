@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMAIL ALUXSA PLATAFORM| Gestion de Archivos</title>
+    <link rel="icon" href="img/email-svgrepo-com.svg">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- DataTables -->
+    <link href="https://cdn.datatables.net/v/dt/dt-2.3.2/b-3.2.3/date-1.5.5/sl-3.0.1/datatables.min.css"
+        rel="stylesheet" integrity="sha384-LOQ6iQhgXlSjOW+ZL1pHOIq1gk1zoktnpH9mdibCFzBq2LSYHVzmfnfGu6TUelR5"
+        crossorigin="anonymous">
+    <!-- Mis estilos css -->
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/scrollbar.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body id="body" class="body">
+    <main>
+        <nav class="navbar navbar-expand-sm bg-dark sticky-top border-body" data-bs-theme="dark">
+            <div class="container">
+                <header class="">
+                    <img src="img/email-svgrepo-com.svg" style="width: 40px; height: auto;" alt="">
+                    <span class="navbar-brand ps-2 fs-5 " href="#"> Email-Technologys Aluxsa</span>
+                </header>
+                <div class="dropdown">
+                    <button class="btn btn-dark btn-sm " data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="text-white"><i class="bi bi-person-circle"></i>
+                            <%= user.nombre + ' ' + user.apellidos %>
+                        </span> <i class="bi bi-three-dots-vertical"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-person"></i> Perfil</a></li>
+                        <li><a class="dropdown-item" href="/gestion_archivos"><i class="bi bi-archive"></i>
+                                Administrar Archivos</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="/logout"><i class="bi bi-box-arrow-right"></i> Cerrar sesion</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <section class="container mt-3">
+            <article class="d-flex align-items-end">
+                <button class="btn btn-dark btn-sm mt-4" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling"><i
+                        class="bi bi-list"></i></button>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2">
+                        <li class="breadcrumb-item active text-white ps-5" aria-current="page"> Gestion de las
+                            Vacaciones</li>
+                    </ol>
+                </nav>
+            </article>
+            <div class="offcanvas offcanvas-start text-bg-dark " data-bs-scroll="true" data-bs-backdrop="false"
+                tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasScrollingLabel">Mail-Technologys ALUXSA</h5>
+                    <button type="button" class="btn-close btn-close-white " data-bs-dismiss="offcanvas"
+                        aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-inbox-fill"></i><a
+                                href="/gestion_archivos" class="ps-2 element-list text-white"> Gestion de
+                                archivos</a> </li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-people-fill"></i><a
+                                href="/gestion_usuarios" class="ps-2 element-list text-white"> Gestion de usuarios</a></li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-person-lines-fill"></i><a
+                                href="/gestion_empleados" class="ps-2 element-list text-white"> Gestion de empleados</a></li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-diagram-3-fill"></i><a
+                                href="#" class="ps-2 element-list text-white"> Administrar Vacaciones</a> </li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-envelope-check-fill"></i><a href="/index"
+                                class="ps-2 element-list text-white">
+                                Envio de recibos</a> </li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-hdd-network-fill"></i><a href="#"
+                                class="ps-2 element-list text-white">
+                                Configuracion del servidor SMTP</a></li>
+                        <li class="elements rounded ps-3 d-flex align-items-center"><i class="bi bi-person"></i><a href="#"
+                                class="ps-2 element-list text-white"> Perfil</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="d-flex justify-content-end align-items-center mb-3">
+                <button class="btn btn-success btn-sm btnOpManagementholiday">Vacaciones Generales</button>
+            </div>
+            <table id="myTable" class="display">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Empleado</th>
+                        <th>Antiguedad (Años)</th>
+                        <th>Días </th>
+                        <th>Días tomados</th>
+                        <th>Días disponibles</th>
+                        <th>Fecha de Ingreso</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+            <div class="modal fade" id="historial_v" tabindex="-1" aria-labelledby="historial_vLabel">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="titleModalV"></h1>
+                        </div>
+                        <form id="form_v">
+                            <div class="modal-body">
+                                <div class="input-group mb-3" hidden>
+                                    <span class="input-group-text" id="basic-addon1">ID:</span>
+                                    <input type="text" class="form-control form-control-sm " placeholder="ID"
+                                        aria-label="ID" aria-describedby="basic-addon1" id="id_v">
+                                </div>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text" id="basic-addon1">Empleado:</span>
+                                    <input type="text" class="form-control form-control-sm" placeholder="empleado"
+                                        aria-label="empleado" aria-describedby="basic-addon1" id="empleado" disabled>
+                                </div>
+                                <div class="collapse" id="collapsSec">
+                                    <div class="input-group mb-3">
+                                        <span class="input-group-text" id="basic-addon1">Fecha de ingreso:</span>
+                                        <input type="text" class="form-control form-control-sm"
+                                            placeholder="fechaIngreso" aria-label="fechaIngreso"
+                                            aria-describedby="basic-addon1" id="fechaIngreso" disabled>
+                                    </div>
+                                    <div class="input-group mb-3">
+                                        <span class="input-group-text" id="basic-addon1">Antiguedad:</span>
+                                        <input type="text" class="form-control form-control-sm" placeholder="antiguedad"
+                                            aria-label="antiguedad" aria-describedby="basic-addon1" id="antiguedad"
+                                            disabled>
+                                    </div>
+                                    <div class="input-group mb-3">
+                                        <span class="input-group-text" id="basic-addon1">Dias vacacionales:</span>
+                                        <input type="text" class="form-control form-control-sm"
+                                            placeholder="diasDisponibles" aria-label="diasDisponibles"
+                                            aria-describedby="basic-addon1" id="diasDisponibles" disabled>
+                                    </div>
+                                    <article class="d-grid gap-2">
+                                        <button class="btn btn-light" type="button" id="historialV">Ver historial de
+                                            vacaciones</button>
+                                    </article>
+                                </div>
+                                <p class="d-inline-flex justify-content-end w-100">
+                                    <a data-bs-toggle="collapse" href="#collapsSec" role="button" aria-expanded="false"
+                                        aria-controls="collapseExample" type="button" id="btnCollapse">
+                                        <i class="bi bi-arrow-down" id="icon-row"></i>
+                                    </a>
+                                </p>
+                                <hr>
+                                <p>Aqui puedes registrar las vacaciones tomadas especificando la semana en la que se
+                                    tomó.</p>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text" id="basic-addon1">Fecha:</span>
+                                    <input type="date" class="form-control form-control-sm" placeholder="fechaIngreso"
+                                        aria-label="fechaIngreso" aria-describedby="basic-addon1" id="fechaVacacion">
+                                </div>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text" id="basic-addon1">Semana:</span>
+                                    <input type="text" class="form-control form-control-sm "
+                                        placeholder="Especifique ejemplo: Semana 2" aria-label="dias a tomar"
+                                        aria-describedby="basic-addon1" id="semanas">
+                                </div>
+                                <div class="input-group mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="ajustarVacaciones">
+                                        <label class="form-check-label" for="ajustarVacaciones">
+                                            Ajustar vacaciones
+                                        </label>
+                                    </div>
+                                </div>
+                                <section class="input-group mb-3" id="inputDiasV">
+                                    sin ajustar
+                                </section>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary btn-sm"
+                                    data-bs-dismiss="modal">Cerrar</button>
+                                <button type="button" class="btn btn-primary btn-sm registraInfoV">Registrar
+                                    dia</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="modalVacaciones" aria-labelledby="title-modal-vaciones" tabindex="-1">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="title-modal-vaciones"></h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <header class="d-flex justify-content-end p-2 align-items-center">
+                            <label for="" class="p-3">Año: </label>
+                            <div class="btn-group btn-group-sm" role="group"
+                                aria-label="Basic radio toggle button group">
+                                <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off">
+                                <label class="btn btn-outline-primary" for="btnradio1" id="lastYear"></label>
+
+                                <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off"
+                                    checked>
+                                <label class="btn btn-outline-primary" for="btnradio2" id="newYear"></label>
+                            </div>
+                        </header>
+                        <div class="modal-body" id="bodyModal">
+
+                        </div>
+                        <div class="modal-footer">
+                            <main id="tagsVacaciones">
+                                <button type="button" class="btn btn-success">
+                                    Dias tomados: <span class="badge text-bg-dark" id="allDaysTaked"></span>
+                                </button>
+                                <button type="button" class="btn btn-warning">
+                                    Dias restantes: <span class="badge text-bg-danger" id="resDays"></span>
+                                </button>
+                                <button type="button" class="btn btn-primary">
+                                    Dias totales: <span class="badge text-bg-secondary" id="totalDays"></span>
+                                </button>
+                            </main>
+                            <button class="btn btn-info btn-sm" data-bs-target="#historial_v" data-bs-toggle="modal"
+                                id="button-back">Regresar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="modalVG" aria-labelledby="title-modal-vaciones" tabindex="-1">
+                <div class="modal-dialog modal-xl">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="">Registro General de vacaciones</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row g-3">
+                                <div class="col-5">
+                                    <div class="input-group mb-3">
+                                        <span class="input-group-text" id="basic-addon1">Fecha vacaciones:</span>
+                                        <input type="date" class="form-control" id="inputDateHoliday">
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="input-group mb-3">
+                                        <span class="input-group-text" id="basic-addon1">Semana:</span>
+                                        <input type="text" class="form-control" id="weekDate"
+                                            placeholder="Semana 1,Semana 2, etc.">
+                                    </div>
+                                </div>
+                            </div>
+                            <form action="">
+                                <table id="tbHolidaysManagement" class="display">
+                                    <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th>ID</th>
+                                            <th>Empleado</th>
+                                            <th>Antiguedad (Años)</th>
+                                            <th>Dias </th>
+                                            <th>Fecha de Ingreso</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Mensajes dinamicos de correos enviados con Toast Bootstrap -->
+            <div id="Toast-container" class="toast-container position-fixed top-0 end-0 p-3"></div>
+            <!-- Mensajes dinamicos -->
+            <div class="toast-container p-3 top-0 end-0 " id="toastPlacement"></div>
+
+        </section>
+    </main>
+    <!-- Sweetalert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- jquery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/v/dt/dt-2.3.2/b-3.2.3/date-1.5.5/sl-3.0.1/datatables.min.js"
+        integrity="sha384-uxdic4fNs+wSPI3GgZAtPKnYZIi4k/8yVNjbWfBWqxw+Sgs1e+j9ZAacTWvy03Rw"
+        crossorigin="anonymous"></script>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <!-- Mis scripts -->
+    <script type="module" src="assets/table_vacations.js"></script>
+    <!-- <script type="module" src="assets/tableHolidays.js"></script> -->
+</body>
+
+</html>

@@ -11,6 +11,7 @@ import { toBase64 } from "./toBase64.controller.js";
 import path from "path";
 import { fileURLToPath } from "url";
 
+//TODO: Descomentar lineas 47, 49 - 53, 68 y 69
 export const sendEmail = async (req, res) => {
   try {
     const { dir, dirId, weekR } = req.body;
@@ -42,29 +43,29 @@ export const sendEmail = async (req, res) => {
         employeeName = `${array[0]}-${array[1]}-${array[2]}`;
         //? Creamos los directorios que contendran las carpetas de los empleados y las carpetas con los archivos por empleado
         //? 2 directorios: Sueldos y salarios o Excedentes, dentro de estos directorios se crean las carpetas con el nombre de cada empleado
-        const pathD = await makeDirEmployee(dir, employeeName);
+        //const pathD = await makeDirEmployee(dir, employeeName);
         //? Guardamos el archivo en la ruta creada utilizando el buffer del archivo
-        const fullPath = await saveFile(
-          pathD,
-          files[i].originalname,
-          files[i].buffer,
-        );
+        // const fullPath = await saveFile(
+        //   pathD,
+        //   files[i].originalname,
+        //   files[i].buffer,
+        // );
         //? ruta relativa del archivo guardado
-        const __filename = fileURLToPath(import.meta.url);
-        const __dirname = path.dirname(__filename);
-        const relativePath = path.join(__dirname, "..", "..", fullPath);
+        // const __filename = fileURLToPath(import.meta.url);
+        // const __dirname = path.dirname(__filename);
+        // const relativePath = path.join(__dirname, "..", "..", fullPath);
         //? Utilizamos el buffer del archivo para convertirlo a base64
         const fileBase64 = await toBase64(files[i].buffer);
-        const nameRecibo = path.basename(fullPath);
-        console.log(`Nombre del archivo modificado: ${nameRecibo}`);
+        //const nameRecibo = path.basename(fullPath);
+        //console.log(`Nombre del archivo modificado: ${nameRecibo}`);
         const data = await enviarEmail(
           datos.correo,
           fileBase64,
           files[i].originalname,
         );
         //? Insertamos el directorio del empleado en la DB, esta funcion debuelbe el id del registro insertado
-        const getIdDirEmpleado = await insertReciboEmpleado(employeeName);
-        await insertRecibo(dirId, getIdDirEmpleado[0].id, nameRecibo, weekR);
+        //const getIdDirEmpleado = await insertReciboEmpleado(employeeName);
+        //await insertRecibo(dirId, getIdDirEmpleado[0].id, nameRecibo, weekR);
         employeeArray.push({
           status_send: "enviado",
           nombre: employeeName,
