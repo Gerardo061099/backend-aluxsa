@@ -32,7 +32,6 @@ $(document).ready(function () {
       { data: "id", orderable: false },
       { data: "nombre" },
       { data: "email" },
-      { data: "pass" },
       { data: "numero_empleado" },
       {
         defaultContent:

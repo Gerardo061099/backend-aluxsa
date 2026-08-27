@@ -8,7 +8,7 @@ import cookieParser from "cookie-parser";
 import morgan from "morgan";
 import path, { dirname, parse } from "path";
 import { fileURLToPath } from "url";
-import bcrypt from "bcrypt";
+
 import {
   getFolderRaiz,
   addFolderRaiz,
@@ -40,6 +40,9 @@ import {
 } from "./controllers/vacaciones/vacacionesEmployees.controller.js";
 import { message } from "../public/assets/swt2.js";
 import { verify } from "crypto";
+import authenticateToken from "./controllers/Login/middleware/auth.js";
+import authRoutes from "./controllers/Login/routes/auth.routes.js";
+
 config(); // Initialize dotenv to use environment variables.
 
 const app = express();
@@ -56,6 +59,7 @@ app.use(
   cors({
     origin: ["http://localhost", "http://localhost:4000"],
     methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-Custom-Header"],
     credentials: true,
   }),
 );
@@ -63,113 +67,51 @@ app.use(morgan("dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
-app.use((req, res, next) => {
-  const token = req.cookies.access_token;
-  req.session = { user: null };
-  try {
-    const data = jwt.verify(token, process.env.JWT_SECRET);
-    req.session.user = data;
-  } catch {}
-  console.log("Token from cookies:", token);
-  next();
-});
-
 //? Rutas inicio de sesion y cierre de sesion
-app.post("/login", async (req, res) => {
-  try {
-    const { email, password } = req.body;
-    console.log(`Login attempt with email: ${email} and password: ${password}`);
-    // Aquí deberías validar el usuario y la contraseña con tu base de datos.
-    if (email === "" || password === "") {
-      return res
-        .status(400)
-        .json({ success: false, message: "Email and password are required" });
-    }
-    const user = await getDataUsers(email);
-    //user.password = await bcrypt.hash(user.password, 10);
-
-    // Verificar contraseña
-    const isValidPassword = await bcrypt.compare(password, user.password);
-
-    if (!isValidPassword) {
-      return res.status(401).json({
-        success: false,
-        message: "Credenciales inválidas",
-      });
-    }
-    console.log(`usuario: ${user}`);
-    const token = jwt.sign(
-      {
-        id: user.id,
-        email: user.email,
-        nombre: user.Nombre,
-        apellidos: user.Apellidos,
-      },
-      process.env.JWT_SECRET,
-      {
-        expiresIn: "1h",
-      },
-    );
-    res
-      .cookie("access_token", token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "strict",
-        maxAge: 3600000, // 1 hora
-      })
-      .status(200)
-      .json({ success: true });
-  } catch (error) {
-    res.sendStatus(500).json({ error: "Error en el servidor" });
-  }
-});
-
-app.get("/logout", (req, res) => {
-  res.clearCookie("access_token").render("login");
-});
+app.use(authRoutes);
 
 //? Rutas de navegacion
 app.get("/", (req, res) => {
   res.render("login");
 });
 
-app.get("/index", (req, res) => {
-  const { user } = req.session;
+app.get("/index", authenticateToken, (req, res) => {
+  const user = req.user;
   if (!user) res.render("login");
-  console.log("Session data:", user);
+  //console.log("Session data:", req);
   res.render("index", { user });
 });
 
-app.get("/gestion_archivos", (req, res) => {
-  const { user } = req.session;
+app.get("/gestion_archivos", authenticateToken, (req, res) => {
+  const user = req.user;
   if (!user) res.render("login");
   console.log("Session data:", user);
   res.render("gestion_archivos", { user });
 });
 
-app.get("/recibos_nomina", (req, res) => {
-  const { user } = req.session;
+app.get("/recibos_nomina", authenticateToken, (req, res) => {
+  const user = req.user;
   if (!user) res.render("login");
   const { employeDir, mesDir } = req.query;
   res.render("recibos_nomina", { user, employeDir, mesDir });
 });
 
-app.get("/admin_vacaciones", (req, res) => {
-  const { user } = req.session;
+app.get("/admin_vacaciones", authenticateToken, (req, res) => {
+  const user = req.user;
   if (!user) res.render("login");
   console.log("Session data:", user);
   res.render("admin_vacaciones", { user });
 });
 
-app.get("/carpetas_empleados", (req, res) => {
+app.get("/carpetas_empleados", authenticateToken, (req, res) => {
   const { carpeta } = req.query;
-  const { user } = req.session;
+  const user = req.user;
   if (!user) res.render("login");
   res.render("carpetas_empleados", { user, carpeta });
 });
 
 //? Rutas para la gestion de archivos
-app.get("/gestion_archivos/:option", async (req, res) => {
+app.get("/gestion_archivos/:option", authenticateToken, async (req, res) => {
   const { option } = req.params;
   let dataEmployed;
   switch (parseInt(option)) {
@@ -186,7 +128,7 @@ app.get("/gestion_archivos/:option", async (req, res) => {
   }
 });
 
-app.post("/gestion_archivos", async (req, res) => {
+app.post("/gestion_archivos", authenticateToken, async (req, res) => {
   const { inputFolder } = req.body;
   console.log(`Data recibida: ${JSON.stringify(req.body)}`);
   const result = await addFolderRaiz(inputFolder);
@@ -205,7 +147,7 @@ app.post("/gestion_archivos", async (req, res) => {
   });
 });
 
-app.post("/carpetas_empleados", async (req, res) => {
+app.post("/carpetas_empleados", authenticateToken, async (req, res) => {
   const { dirMes, option } = req.body;
   let dataEmployed;
   console.log(`Data received: ${req.body}`);
@@ -223,7 +165,7 @@ app.post("/carpetas_empleados", async (req, res) => {
   }
 });
 
-app.post("/recibos_nomina", async (req, res) => {
+app.post("/recibos_nomina", authenticateToken, async (req, res) => {
   const { dirMes, dirEmpleado, option } = req.body;
   let dataRecibos;
   switch (parseInt(option)) {
@@ -241,15 +183,15 @@ app.post("/recibos_nomina", async (req, res) => {
 });
 
 //? Ruta de navegacion
-app.get("/gestion_empleados", (req, res) => {
-  const { user } = req.session;
+app.get("/gestion_empleados", authenticateToken, (req, res) => {
+  const user = req.user;
   if (!user) res.render("login");
   console.log("Session data:", user);
   res.render("empleados", { user });
 });
 //? rutas de navegacion
 //? Rutas empleados
-app.get("/empleados", async (req, res) => {
+app.get("/empleados", authenticateToken, async (req, res) => {
   const employes = await getDataEmployes();
   employes.map((item) => {
     let newDate = new Date(item.fecha_ingreso).toLocaleDateString("es-ES");
@@ -262,7 +204,7 @@ app.get("/empleados", async (req, res) => {
   res.status(200).json(employes);
 });
 
-app.post("/empleados", async (req, res) => {
+app.post("/empleados", authenticateToken, async (req, res) => {
   const data = req.body;
   const result = await addEmployes(data);
   console.log(`Data received: ${JSON.stringify(data)}`);
@@ -276,12 +218,12 @@ app.post("/empleados", async (req, res) => {
   });
 });
 
-app.put("/empleados", async (req, res) => {
+app.put("/empleados", authenticateToken, async (req, res) => {
   const data = req.body;
   console.log(`Data received for update: ${JSON.stringify(data)}`);
 });
 
-app.put("/empleados/status", async (req, res) => {
+app.put("/empleados/status", authenticateToken, async (req, res) => {
   const { id, status_e, dateBaja } = req.body;
   console.log(`Id employe: ${id}`);
   console.log(`Data received for update: ${JSON.stringify(req.body)}`);
@@ -295,12 +237,12 @@ app.put("/empleados/status", async (req, res) => {
   });
 });
 
-app.get("/areas", async (req, res) => {
+app.get("/areas", authenticateToken, async (req, res) => {
   const areas = await getAreas();
   res.status(200).json(areas);
 });
 
-app.get("/empleados-baja", async (req, res) => {
+app.get("/empleados-baja", authenticateToken, async (req, res) => {
   const empleadosBaja = await getExEmployees();
   empleadosBaja.map((item) => {
     if (item.fecha_ingreso !== null) {
@@ -325,7 +267,7 @@ app.get("/empleados-baja", async (req, res) => {
   res.status(200).json(empleadosBaja);
 });
 
-app.put("/empleados-baja", async (req, res) => {
+app.put("/empleados-baja", authenticateToken, async (req, res) => {
   const { id, status_e } = req.body;
   const verifyquery = updateEmployeeStatus(id, status_e);
   if (!verifyquery) {
@@ -336,14 +278,14 @@ app.put("/empleados-baja", async (req, res) => {
 
 //? Rutas usuarios del sistema CRUD
 //usuarios
-app.get("/gestion_usuarios", (req, res) => {
-  const { user } = req.session;
+app.get("/gestion_usuarios", authenticateToken, (req, res) => {
+  const user = req.user;
   if (!user) res.redirect("/");
   console.log("Session data:", user);
   res.render("usuarios", { user });
 });
 
-app.get("/usuarios/:option", async (req, res) => {
+app.get("/usuarios/:option", authenticateToken, async (req, res) => {
   //TODO:obtencion de todos los uusarios
   const { option } = req.params;
   switch (parseInt(option)) {
@@ -356,7 +298,7 @@ app.get("/usuarios/:option", async (req, res) => {
       break;
   }
 });
-app.post("/usuarios/:id", async (req, res) => {
+app.post("/usuarios/:id", authenticateToken, async (req, res) => {
   //Todo: agregar un nuevo usuario
   const { nombre, apellidos, email, pass, numero_empleado } = req.body;
   console.log(`Data received: ${JSON.stringify(req.body)}`);
@@ -387,7 +329,7 @@ app.post("/usuarios/:id", async (req, res) => {
   }
 });
 
-app.put("/usuarios/:id", async (req, res) => {
+app.put("/usuarios/:id", authenticateToken, async (req, res) => {
   //TODO: actualizar un usuario existente
   const { id } = req.params;
   const dataReq = req.body;
@@ -413,7 +355,7 @@ app.put("/usuarios/:id", async (req, res) => {
     .json({ status: "error", message: "Error al actualizar el usuario" });
 });
 
-app.delete("/usuarios/:id", async (req, res) => {
+app.delete("/usuarios/:id", authenticateToken, async (req, res) => {
   //TODO: borrar un usuario
   const { id } = req.params;
   const result = await deleteUserData(parseInt(id));
@@ -428,12 +370,12 @@ app.delete("/usuarios/:id", async (req, res) => {
 });
 
 //? Ruta para vacaciones de los empleados
-app.get("/vacaciones", async (req, res) => {
+app.get("/vacaciones", authenticateToken, async (req, res) => {
   const vacaciones = await getVacationsEmployees();
   res.status(200).json(vacaciones);
 });
 
-app.get("/vacaciones/:id/:year", async (req, res) => {
+app.get("/vacaciones/:id/:year", authenticateToken, async (req, res) => {
   const { id, year } = req.params;
   let employeeId = parseInt(id);
   console.log(`Id: ${id}, Year: ${year}`);
@@ -441,7 +383,7 @@ app.get("/vacaciones/:id/:year", async (req, res) => {
   res.status(200).json(result);
 });
 
-app.post("/vacaciones", async (req, res) => {
+app.post("/vacaciones", authenticateToken, async (req, res) => {
   try {
     const { fecha, dias, semana, id, ajustarVacaciones } = req.body;
     let verifyV = await verifyVacation(dias, parseInt(id), ajustarVacaciones);

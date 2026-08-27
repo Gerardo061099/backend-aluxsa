@@ -23,7 +23,7 @@ $(document).ready(function () {
             $("#messageServer").addClass("text-success");
             $("#messageServer").text("Iniciando sesión...");
             setTimeout(() => {
-              window.location.href = "/index"; // Redirect to the home page on successful login
+              window.location.href = "/index";
             }, 4000);
             break;
           default:

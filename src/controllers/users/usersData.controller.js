@@ -3,7 +3,7 @@ import { pool } from "../../db.js";
 export const getUsersData = async (req, res) => {
   try {
     const query =
-      "SELECT id,CONCAT(Nombre,' ', Apellidos) AS nombre,user AS email,pass,numero_empleado FROM usuarios";
+      "SELECT id,CONCAT(Nombre,' ', Apellidos) AS nombre,user AS email,numero_empleado FROM usuarios";
     const [dataEmployed] = await pool.query(query);
     console.log(dataEmployed);
     return dataEmployed;
@@ -74,7 +74,6 @@ export const getDataUsers = async (email) => {
     const query =
       "SELECT id,Nombre,Apellidos,user AS mail,pass AS password FROM usuarios WHERE user = ?";
     const [result] = await pool.query(query, [email]);
-    console.log("Resultado de la consulta:", result[0]);
     return result[0];
   } catch (error) {
     return console.log(`Error en getDataUsers: ${error}`);
